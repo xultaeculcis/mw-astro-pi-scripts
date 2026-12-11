@@ -25,7 +25,7 @@ and its documentation.
 
 After a `git pull`, run **Script > Feature Scripts > Regenerate** if a script's menu entry changed.
 
-Tested with PixInsight 1.9.6 on Linux.
+Needs PixInsight 1.9.4 or newer (V8 JavaScript engine). Tested with PixInsight 1.9.6 on Linux.
 
 ## Documentation site
 

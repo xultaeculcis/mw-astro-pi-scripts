@@ -1,6 +1,6 @@
 # Installation
 
-The scripts need PixInsight 1.9 or newer. They are tested with PixInsight 1.9.6 on Linux.
+The scripts need PixInsight 1.9.4 or newer (they run on its V8 JavaScript engine). They are tested with PixInsight 1.9.6 on Linux.
 
 ## 1. Get the scripts
 

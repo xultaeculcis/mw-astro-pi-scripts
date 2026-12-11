@@ -2,6 +2,7 @@
 // PixInsight.sh -n --automation-mode -r=pi_driver.js --force-exit
 // DATA must hold raw/L.fit and the masks folder with the XISF masks named below. Edit DATA before use.
 // The results go to OUT (log.txt, FITS files and dialog screenshots).
+#engine v8
 var HR_NO_MAIN = true;
 #include "../Dehalo.js"
 var DATA = File.homeDirectory + "/dehalo-data";
@@ -11,7 +12,7 @@ var LOG = [];
 function log(s) { console.writeln(s); LOG.push(String(s)); File.writeTextFile(OUT + "/log.txt", LOG.join("\n")); }
 function save(win, name) { win.saveAs(OUT + "/" + name + ".fits", false, false, false, false); }
 function shot(d, name) {
-   try { processEvents(); var b = d.render(); b.save(OUT + "/" + name + "_dialog.png"); log("dialog shot " + b.width + "x" + b.height); }
+   try { CoreApplication.processEvents(); var b = d.render(); b.save(OUT + "/" + name + "_dialog.png"); log("dialog shot " + b.width + "x" + b.height); }
    catch (e) { log("dialog render failed: " + e); }
 }
 try {
@@ -27,10 +28,10 @@ try {
    var mask = ImageWindow.windowById(ids[0]);
    w.bringToFront();
    var d = new DehaloDialog();
-   d.error = function (e) { log("ERROR " + e.message + "\n" + e.stack); };
+   d.error = function (e) { log("ERROR " + hrErrorText(e) + "\n" + e.stack); };
    d.targetList.currentView = w.mainView;
    d.maskList.currentView = mask.mainView;
-   try { d.show(); d.resize(1500, 900); processEvents(); } catch (e) { log("show failed " + e); }
+   try { d.show(); d.resize(1500, 900); CoreApplication.processEvents(); } catch (e) { log("show failed " + e); }
    d.loadPreview();                 // reads the image, schedules detect + fit
    shot(d, "0_loaded");
    d.runPipeline();                 // what the timer runs
@@ -76,7 +77,7 @@ try {
    log("doc local " + HR_DOC_LOCAL + " exists " + File.exists(HR_DOC_LOCAL));
    var tb = Date.now(); log("browseScriptDocumentation: " + Dialog.browseScriptDocumentation(HR_TITLE) + " in ms " + (Date.now() - tb));
    var dd = new HRDocDialog(HR_DOC_LOCAL); dd.show(); dd.resize(1000, 800);
-   var tw = Date.now(); while (Date.now() - tw < 4000) processEvents();
+   var tw = Date.now(); while (Date.now() - tw < 4000) CoreApplication.processEvents();
    shot(dd, "6_doc"); dd.ok();
    log("total ms " + (Date.now() - t0));
    log("DONE");

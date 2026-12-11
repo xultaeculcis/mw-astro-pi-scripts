@@ -6,6 +6,8 @@ they cover galaxies, tidal tails and IFN.
 
 ## Install
 
+Needs PixInsight 1.9.4 or newer (V8 JavaScript engine).
+
 `Script > Feature Scripts... > Add` and pick this folder, or run it once from
 `Script > Execute Script File...`. It shows up as `Script > Utilities > Dehalo`. Do not confuse it with the built-in `StarHaloReducer`, which needs a preview and works on stretched images.
 
